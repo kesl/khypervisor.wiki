@@ -53,19 +53,19 @@ hvmm_status_t generic_timer_disable_int(generic_timer_type_t type);
 </pre>
 >  Disable the timer. Specified by timer type
 
-### hvmm_status_t generic_timer_set_tval(generic_timer_type_t type, uint32_t interval);
+### hvmm_status_t generic_timer_set_tval(generic timer type, Interval);
 <pre>
 hvmm_status_t generic_timer_set_tval(generic_timer_type_t type, uint32_t interval);
 </pre>
 >  Sets time interval. Converts from millisecond to count and sets time interval.
 
-### hvmm_status_t generic_timer_enable_irq(generic_timer_type_t type);
+### hvmm_status_t generic_timer_enable_irq(generic timer type);
 <pre>
 hvmm_status_t generic_timer_enable_irq(generic_timer_type_t type);
 </pre>
 >  Enable timer irq.
 
-### hvmm_status_t generic_timer_set_callback(generic_timer_type_t type, generic_timer_callback_t callback)
+### hvmm_status_t generic_timer_set_callback(generic timer type, callback)
 <pre>
 hvmm_status_t generic_timer_set_callback(generic_timer_type_t type, generic_timer_callback_t callback);
 </pre>
