@@ -114,3 +114,15 @@ hvmm_status_t timer_remove_callback(timer_channel_t channel, timer_callback_t ha
 void timer_get_time(struct timeval* timeval);
 </pre>
 > Returns current time since boot-up
+
+### timer_c2t(system counter)
+<pre>
+uint64_t timer_c2t(uint64_t count);
+</pre>
+> Converts from system counter to milliseconds.
+
+### timer_t2c(milliseconds)
+<pre>
+uint64_t timer_t2c(uint64_t time);
+</pre>
+> Converts from milliseconds to system counter.
