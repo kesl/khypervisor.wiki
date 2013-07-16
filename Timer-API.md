@@ -16,8 +16,8 @@ typedef enum{
 ### struct timeval
 <pre>
 struct timeval{
-	long tv_sec;
-	long tv_usec;
+	uint64_t tv_sec;
+	uint64_t tv_usec;
 };
 </pre>
 > Represents time in seconds and microseconds.
