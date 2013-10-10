@@ -24,26 +24,36 @@ Based on vexpress_defconfig,
     - Disabled CONFIG_FB_ARMCLCD
     - Disabled CONFIG_SMP
 
-# Minimum Hardware Resources Must be Supported by the Hypervisor
-- Memory: 0x80000000 ~ 2GB
 
+# Hardware Resources
+
+## Physical IRQs to be forwarded
+- IRQ32 : Watchdog SP805
+- IRQ34 : Timer SP804*
+- IRQ35 : Timer SP804
+- IRQ36 : RTC PL031*
+- IRQ38 : _VIRQ37_ UART PL001* (UART1 plays UART0 )
+- IRQ41 : MMCI PL180
+- IRQ42 : MMCI PL180
+- IRQ43 : AACI PL041
+- IRQ44 : KMI PL050*
+- IRQ45 : KMI PL050*
+- *** IRQs monitored occuring while run-time
+
+## Minimum Hardware Resources Must be Supported by the Hypervisor
+- Memory: 0x80000000 ~ 2GB
 - GIC Distributor:
     - 0x2c001000
-
 - Timer: SP804
 	- 0x1C110000 ~ 64KB, IRQ34
     - 0x1c120000 ~ 64KB, IRQ35
-
 - sysreg, gpio-controller
 	- 0x3 00010000 ~, 0x1000
-
 - sysctl: SP810
 	- 0x3 00020000 ~, 0x1000
-
 - aaci: PL041
 	- 0x3 00040000 ~, 0x1000, IRQ43
     - interrupt: 11
-
 - UART: PL011
 	- 0x3 00090000 ~, 0x1000, IRQ37
     - interrupt: 5
@@ -53,22 +63,19 @@ Based on vexpress_defconfig,
     - interrupt: 7
 	- 0x3 000c0000 ~, 0x1000, IRQ40
     - interrupt: 8
-
 - wdt: Watchdog SP805
-	- 0x3 000f0000 ~, 0x1000
+	- 0x3 000f0000 ~, 0x1000, IRQ32
     - interrupt: 0
 - rtc: PL031
-	- 0x3 00170000 ~, 0x1000
+	- 0x3 00170000 ~, 0x1000, IRQ36
     - interrupt: 4
-
 - mmci: PL180
-	- 0x3 00050000 ~, 0x1000
+	- 0x3 00050000 ~, 0x1000, IRQ41, IRQ42
     - interrupt: 9, 10
-
 - kmi: PL050
-	- 0x3 00060000 ~, 0x1000
+	- 0x3 00060000 ~, 0x1000, IRQ44
     - interrupt: 12
-    - 0x3 00070000 ~, 0x1000
+    - 0x3 00070000 ~, 0x1000, IRQ45
     - interrupt: 13
 
 ### $ cat /proc/iomem
