@@ -1,6 +1,9 @@
 _Initial Draft Oct. 10th 2013_
 
 # Hardware Resources
+<pre>
+EXYNOS5_PA_COMBINER 0x10440000 , SZ_4K
+</pre>
 
 ### $ cat /proc/iomem
 <pre>
