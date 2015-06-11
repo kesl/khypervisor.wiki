@@ -1,3 +1,5 @@
+# cat /proc/iomem
+<pre>
 00000000-07ffffff : System RAM
   00008000-0075aac7 : Kernel code
   00ab6000-00bd501b : Kernel data
@@ -14,7 +16,9 @@
 3f980000-3f99ffff : bcm2708_usb
   3f980000-3f99ffff : dwc_otg
 40000000-40000fff : bcm2708_usb
+</pre>
 # cat /proc/interrupts
+<pre>
            CPU0       CPU1       CPU2       CPU3       
  20:          0          0          0          0   ARMCTRL  20  bcm2708_fb dma
  32:      39982          0          0          0   ARMCTRL  32  dwc_otg, dwc_otg_pcd, dwc_otg_hcd:usb1
@@ -35,3 +39,4 @@ IPI4:          0          3          0          0  Single function call interrup
 IPI5:          0          0          0          0  CPU stop interrupts
 IPI6:          0          0          0          0  IRQ work interrupts
 IPI7:          0          0          0          0  completion interrupts
+</pre>
